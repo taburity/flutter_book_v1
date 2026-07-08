@@ -8,6 +8,8 @@ import "appointments_model.dart";
 
 /// Tela de compromissos
 class Appointments extends StatelessWidget {
+  const Appointments({super.key});
+
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<AppointmentsModel>(

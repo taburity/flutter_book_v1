@@ -20,6 +20,8 @@ Future<void> startMeUp() async {
 }
 
 class FlutterBook extends StatelessWidget {
+  const FlutterBook({super.key});
+
   @override
   Widget build(BuildContext context) {
     print("## FlutterBook.build()");

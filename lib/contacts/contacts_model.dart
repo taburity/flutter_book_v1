@@ -18,6 +18,7 @@ class Contact {
     this.birthday,
   });
 
+  @override
   String toString() {
     return "{ id=$id, name=$name, phone=$phone, "
         "email=$email, birthday=$birthday }";

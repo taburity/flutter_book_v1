@@ -16,6 +16,7 @@ class Note {
     required this.color
   });
 
+  @override
   String toString() {
     return "{ id=$id, title=$title, content=$content, color=$color }";
   }

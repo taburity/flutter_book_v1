@@ -6,6 +6,8 @@ import "notes_entry.dart";
 import "notes_model.dart";
 
 class Notes extends StatelessWidget {
+  const Notes({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(

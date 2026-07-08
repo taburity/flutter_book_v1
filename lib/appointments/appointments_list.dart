@@ -9,17 +9,20 @@ import "appointments_model.dart";
 
 /// Sub-tela de listagem de compromissos
 class AppointmentsList extends StatelessWidget {
+  const AppointmentsList({super.key});
+
+  @override
   Widget build(BuildContext context) {
     print("## AppointmentsList.build()");
     AppointmentsModel model = Provider.of<AppointmentsModel>(context, listen: false);
 
-    EventList<Event> _markedDateMap = EventList(events: {});
+    EventList<Event> markedDateMap = EventList(events: {});
     for (int i = 0; i < model.entityList.length; i++) {
       Appointment appointment = model.entityList[i];
       List dateParts = appointment.apptDate.split(",");
       DateTime apptDate = DateTime(int.parse(dateParts[0]),
           int.parse(dateParts[1]), int.parse(dateParts[2]));
-      _markedDateMap.add(
+      markedDateMap.add(
         apptDate, Event(date : apptDate,
           icon : Container(decoration : BoxDecoration(color : Colors.blue)))
       );
@@ -51,7 +54,7 @@ class AppointmentsList extends StatelessWidget {
                     child: CalendarCarousel<Event>(
                         thisMonthDayBorderColor: Colors.grey,
                         daysHaveCircularBorder: false,
-                        markedDatesMap: _markedDateMap,
+                        markedDatesMap: markedDateMap,
                         onDayPressed: (DateTime inDate, List<Event> inEvents) {
                           _showAppointments(inDate, context);
                         }),

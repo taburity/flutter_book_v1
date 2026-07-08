@@ -8,6 +8,8 @@ import "tasks_model.dart";
 
 /// Tela de tarefas
 class Tasks extends StatelessWidget {
+  const Tasks({super.key});
+
   @override
   Widget build(BuildContext context) {
 

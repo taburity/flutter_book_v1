@@ -16,9 +16,7 @@ class TasksDBWorker {
 
   /// Método para obter singleton
   Future get database async {
-    if (_db == null) {
-      _db = await init();
-    }
+    _db ??= await init();
     print("## tasks TasksDBWorker.get-database(): _db = $_db");
     return _db!;
   }
@@ -60,7 +58,7 @@ class TasksDBWorker {
   /// Criar um mapa a partir de uma tarefa
   Map<String, dynamic> taskToMap(Task inTask) {
     print("## tasks TasksDBWorker.taskToMap(): inTask = $inTask");
-    Map<String, dynamic> map = Map<String, dynamic>();
+    Map<String, dynamic> map = <String, dynamic>{};
     map["id"] = inTask.id;
     map["description"] = inTask.description;
     map["dueDate"] = inTask.dueDate;
@@ -79,7 +77,7 @@ class TasksDBWorker {
     // Get largest current id in the table, plus one, to be the new ID.
     List val = await db.rawQuery("SELECT MAX(id) + 1 AS id FROM tasks");
     var id = val.first["id"];
-    if (id == null) { id = 1; }
+    id ??= 1;
 
     // Insere a tarefa no banco. Poderia usar o método db.insert, para evitar escrever o código sql
     return await db.rawInsert(

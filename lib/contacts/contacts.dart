@@ -8,6 +8,8 @@ import "contacts_model.dart";
 
 /// Tela de contatos
 class Contacts extends StatelessWidget {
+  const Contacts({super.key});
+
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<ContactsModel>(

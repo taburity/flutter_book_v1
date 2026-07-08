@@ -16,6 +16,7 @@ class Task {
     this.completed = "false"
   });
 
+  @override
   String toString() {
     return "{ id=$id, description=$description, dueDate=$dueDate, completed=$completed }";
   }

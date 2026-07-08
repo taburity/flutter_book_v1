@@ -1,4 +1,5 @@
 /// Código de utilidade geral
+library;
 
 import "dart:io";
 import "package:flutter/material.dart";

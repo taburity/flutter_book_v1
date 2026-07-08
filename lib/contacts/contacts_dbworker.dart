@@ -18,9 +18,7 @@ class ContactsDBWorker {
   ///
   /// @return The one and only Database instance.
   Future<Database> get database async {
-    if (_db == null) {
-      _db = await init();
-    }
+    _db ??= await init();
     print("## Contacts ContactsDBWorker.get-database(): _db = $_db");
     return _db!;
   }
@@ -64,7 +62,7 @@ class ContactsDBWorker {
   /// Create a Map from a Contact.
   Map<String, dynamic> contactToMap(Contact inContact) {
     print("## Contacts ContactsDBWorker.contactToMap(): inContact = $inContact");
-    Map<String, dynamic> map = Map<String, dynamic>();
+    Map<String, dynamic> map = <String, dynamic>{};
     map["id"] = inContact.id;
     map["name"] = inContact.name;
     map["phone"] = inContact.phone;
@@ -84,7 +82,7 @@ class ContactsDBWorker {
     // Get largest current id in the table, plus one, to be the new ID.
     List val = await db.rawQuery("SELECT MAX(id) + 1 AS id FROM contacts");
     var id = val.first["id"];
-    if (id == null) { id = 1; }
+    id ??= 1;
 
     // Insert into table.
     await db.rawInsert(

@@ -17,6 +17,9 @@ class ContactsEntry extends StatelessWidget {
   final TextEditingController _emailEditingController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
+  ContactsEntry({super.key});
+
+  @override
   Widget build(BuildContext context) {
     print("## ContactsEntry.build()");
 

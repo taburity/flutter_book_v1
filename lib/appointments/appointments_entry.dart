@@ -11,6 +11,8 @@ class AppointmentsEntry extends StatelessWidget {
   final TextEditingController _descriptionEditingController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
+  AppointmentsEntry({super.key});
+
   @override
   Widget build(BuildContext context) {
     print("## AppointmentsEntry.build()");

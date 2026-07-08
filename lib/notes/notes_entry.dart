@@ -10,6 +10,9 @@ class NotesEntry extends StatelessWidget {
   final TextEditingController _contentEditingController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
+  NotesEntry({super.key});
+
+  @override
   Widget build(BuildContext context) {
     print("## NotesEntry.build()");
     return Consumer<NotesModel>(

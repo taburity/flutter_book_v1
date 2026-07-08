@@ -17,6 +17,7 @@ class Appointment {
     this.apptTime,
   });
 
+  @override
   String toString() {
     return "{ id=$id, title=$title, description=$description, "
         "apptDate=$apptDate, apptTime=$apptTime }";

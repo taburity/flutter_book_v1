@@ -7,7 +7,10 @@ import "notes_model.dart";
 
 /// Sub-tela de listagem de notas
 class NotesList extends StatelessWidget {
+  const NotesList({super.key});
 
+
+  @override
   Widget build(BuildContext context) {
     print("## NotesList.build()");
 
@@ -61,8 +64,8 @@ class NotesList extends StatelessWidget {
                       elevation : 8,
                       color : color,
                       child : ListTile(
-                        title : Text("${note.title}"),
-                        subtitle : Text("${note.content}"),
+                        title : Text(note.title),
+                        subtitle : Text(note.content),
                         onTap : () async {
                           model.entityBeingEdited = await NotesDBWorker.db.get(note.id!);
                           model.setColor(model.entityBeingEdited.color);

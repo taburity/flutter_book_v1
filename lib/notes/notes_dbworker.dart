@@ -17,9 +17,7 @@ class NotesDBWorker {
 
   /// Método para obter singleton
   Future get database async {
-    if (_db == null) {
-      _db = await init();
-    }
+    _db ??= await init();
     print("## Notes NotesDBWorker.get-database(): _db = $_db");
     return _db!;
   }
@@ -62,7 +60,7 @@ class NotesDBWorker {
 
   Map<String, dynamic> noteToMap(Note inNote) {
     print("## Notes NotesDBWorker.noteToMap(): inNote = $inNote");
-    Map<String, dynamic> map = Map<String, dynamic>();
+    Map<String, dynamic> map = <String, dynamic>{};
     map["id"] = inNote.id;
     map["title"] = inNote.title;
     map["content"] = inNote.content;
@@ -81,7 +79,7 @@ class NotesDBWorker {
 
     List val = await db.rawQuery("SELECT MAX(id) + 1 AS id FROM notes");
     var id = val.first["id"];
-    if (id == null) { id = 1; }
+    id ??= 1;
 
     /*return await db.rawInsert(
       "INSERT INTO notes (id, title, content, color) VALUES (?, ?, ?, ?)",

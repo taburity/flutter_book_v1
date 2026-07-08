@@ -11,7 +11,10 @@ import "contacts_model.dart";
 
 /// Sub-tela de listagem de contatos
 class ContactsList extends StatelessWidget {
+  const ContactsList({super.key});
 
+
+  @override
   Widget build(BuildContext context) {
     print("## ContactsList.build()");
 
@@ -71,7 +74,7 @@ class ContactsList extends StatelessWidget {
                                   ? Text(contact.name.substring(0, 1).toUpperCase())
                                   : null
                           ),
-                          title : Text("${contact.name}"),
+                          title : Text(contact.name),
                           subtitle : contact.phone == null ? null : Text("${contact.phone}"),
                           onTap : () async {
                             _editContact(context, contact, model);

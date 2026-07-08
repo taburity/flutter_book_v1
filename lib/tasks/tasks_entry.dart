@@ -10,6 +10,9 @@ class TasksEntry extends StatelessWidget {
   final TextEditingController _descriptionEditingController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
+  TasksEntry({super.key});
+
+  @override
   Widget build(BuildContext context) {
     print("## TasksEntry.build()");
     return Consumer<TasksModel>(

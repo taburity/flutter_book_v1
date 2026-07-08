@@ -18,9 +18,7 @@ class AppointmentsDBWorker {
   ///
   /// @return The one and only Database instance.
   Future<Database> get database async {
-    if (_db == null) {
-      _db = await init();
-    }
+    _db ??= await init();
     print("## appointments AppointmentsDBWorker.get-database(): _db = $_db");
     return _db!;
   }
@@ -64,7 +62,7 @@ class AppointmentsDBWorker {
   /// Create a Map from a Appointment.
   Map<String, dynamic> appointmentToMap(Appointment inAppointment) {
     print("## appointments AppointmentsDBWorker.appointmentToMap(): inAppointment = $inAppointment");
-    Map<String, dynamic> map = Map<String, dynamic>();
+    Map<String, dynamic> map = <String, dynamic>{};
     map["id"] = inAppointment.id;
     map["title"] = inAppointment.title;
     map["description"] = inAppointment.description;
@@ -84,7 +82,7 @@ class AppointmentsDBWorker {
     // Get largest current id in the table, plus one, to be the new ID.
     List val = await db.rawQuery("SELECT MAX(id) + 1 AS id FROM appointments");
     var id = val.first["id"];
-    if (id == null) { id = 1; }
+    id ??= 1;
 
     // Insert into table.
     return await db.rawInsert(

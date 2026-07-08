@@ -8,7 +8,10 @@ import "tasks_model.dart";
 
 /// The Tasks List sub-screen.
 class TasksList extends StatelessWidget {
+  const TasksList({super.key});
 
+
+  @override
   Widget build(BuildContext context) {
     print("## TasksList.build()");
 
@@ -70,7 +73,7 @@ class TasksList extends StatelessWidget {
                               }
                           ),
                           title: Text(
-                              "${task.description}",
+                              task.description,
                               style: task.completed == "true" ?
                               TextStyle(color: Theme
                                   .of(context)

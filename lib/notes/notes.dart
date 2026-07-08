@@ -8,6 +8,8 @@ import "notes_model.dart";
 
 /// Tela de notas
 class Notes extends StatelessWidget {
+  const Notes({super.key});
+
   @override
   Widget build(BuildContext context) {
 
