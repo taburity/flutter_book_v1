@@ -17,7 +17,7 @@ class NotesList extends StatelessWidget {
     return Scaffold(
         floatingActionButton : FloatingActionButton(
           child : Icon(Icons.add, color : Colors.white),
-          onPressed : () async {
+          onPressed : ()  {
             NotesModel model = context.read<NotesModel>();
             model.entityBeingEdited = Note(
               title: '',
