@@ -20,10 +20,11 @@ class Notes extends StatelessWidget {
           return model;
         },
 
-        child: Consumer<NotesModel>(
-            builder: (context, inModel, child) {
+        child: Selector<NotesModel, int>(
+            selector: (context, model) => model.stackIndex,
+            builder: (context, stackIndex, child) {
               return IndexedStack(
-                  index: inModel.stackIndex,
+                  index: stackIndex,
                   children: [
                     NotesList(),
                     NotesEntry()
