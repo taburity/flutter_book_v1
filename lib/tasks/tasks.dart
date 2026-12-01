@@ -20,10 +20,11 @@ class Tasks extends StatelessWidget {
           return model;
         },
 
-        child: Consumer<TasksModel>(
-            builder: (context, inModel, child) {
+        child: Selector<TasksModel, int>(
+            selector: (context, model) => model.stackIndex,
+            builder: (context, stackIndex, child) {
               return IndexedStack(
-                  index: inModel.stackIndex,
+                  index: stackIndex,
                   children: [
                     TasksList(),
                     TasksEntry()

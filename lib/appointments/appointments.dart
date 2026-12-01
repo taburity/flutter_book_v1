@@ -18,10 +18,11 @@ class Appointments extends StatelessWidget {
           model.loadData("appointments", AppointmentsDBWorker.db);
           return model;
         },
-        child: Consumer<AppointmentsModel>(
-            builder: (context, inModel, child) {
+        child: Selector<AppointmentsModel, int>(
+            selector: (context, model) => model.stackIndex,
+            builder: (context, stackIndex, child) {
               return IndexedStack(
-                  index: inModel.stackIndex,
+                  index: stackIndex,
                   children: [
                     AppointmentsList(),
                     AppointmentsEntry()

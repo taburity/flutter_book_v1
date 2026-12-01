@@ -18,10 +18,11 @@ class Contacts extends StatelessWidget {
           model.loadData("contacts", ContactsDBWorker.db);
           return model;
         },
-        child: Consumer<ContactsModel>(
-            builder: (context, inModel, child) {
+        child: Selector<ContactsModel, int>(
+            selector: (context, model) => model.stackIndex,
+            builder: (context, stackIndex, child) {
               return IndexedStack(
-                  index: inModel.stackIndex,
+                  index: stackIndex,
                   children: [
                     ContactsList(),
                     ContactsEntry()
