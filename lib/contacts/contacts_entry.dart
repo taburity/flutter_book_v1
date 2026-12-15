@@ -24,7 +24,6 @@ class ContactsEntry extends StatelessWidget {
     print("## ContactsEntry.build()");
 
     ContactsModel model = context.read<ContactsModel>();
-
     if (model.entityBeingEdited != null) {
       _nameEditingController.text = model.entityBeingEdited.name;
       _phoneEditingController.text = model.entityBeingEdited.phone ?? '';
