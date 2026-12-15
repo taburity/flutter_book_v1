@@ -62,14 +62,8 @@ class ContactsEntry extends StatelessWidget {
                     builder: (context, model, child) {
                       File avatarFile = File(join(utils.docsDir.path, "avatar"));
                       if (!avatarFile.existsSync()) {
-                        if (model.entityBeingEdited != null &&
-                            model.entityBeingEdited.id != null) {
-                          avatarFile = File(
-                              join(
-                                  utils.docsDir.path,
-                                  model.entityBeingEdited.id.toString()
-                              )
-                          );
+                        if (model.entityBeingEdited != null && model.entityBeingEdited.id != null) {
+                          avatarFile = File(join(utils.docsDir.path, model.entityBeingEdited.id.toString()));
                         }
                       }
                       return avatarFile.existsSync()
