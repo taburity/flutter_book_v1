@@ -9,9 +9,7 @@ import "base_model.dart";
 /// O diretório de documentos da aplicação - única instância
 Directory docsDir = Directory.systemTemp;
 
-
-
-Future selectDate(BuildContext inContext, BaseModel inModel, [String? inDateString]) async {
+Future<String?> selectDate(BuildContext inContext, BaseModel inModel, [String? inDateString]) async {
   print("## globals.selectDate()");
 
   DateTime initialDate = DateTime.now();
@@ -32,4 +30,5 @@ Future selectDate(BuildContext inContext, BaseModel inModel, [String? inDateStri
     inModel.setChosenDate(DateFormat.yMMMMd("en_US").format(picked.toLocal()));
     return "${picked.year},${picked.month},${picked.day}";
   }
+  return null;
 }

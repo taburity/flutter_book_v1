@@ -15,72 +15,76 @@ class TasksEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     print("## TasksEntry.build()");
-    return Consumer<TasksModel>(
-        builder: (context, model, child) {
-          if (model.entityBeingEdited != null) {
-            _descriptionEditingController.text = model.entityBeingEdited.description;
-          }
+    TasksModel model = context.read<TasksModel>();
+    if (model.entityBeingEdited != null) {
+      _descriptionEditingController.text = model.entityBeingEdited.description;
+    }
 
-          return Scaffold(
-            bottomNavigationBar : Padding(
-              padding : EdgeInsets.symmetric(vertical : 0, horizontal : 10),
-              child : Row(
-                children : [
-                  ElevatedButton(child : Text("Cancel"),
-                    onPressed : () {
-                      FocusScope.of(context).requestFocus(FocusNode());
-                      model.setStackIndex(0);
-                    }
-                  ),
-                  Spacer(),
-                  ElevatedButton(child : Text("Save"),
-                    onPressed : () {
-                      _save(context, model);
-                    }
-                  )
-                ]
+    return Scaffold(
+      bottomNavigationBar : Padding(
+        padding : EdgeInsets.symmetric(vertical : 0, horizontal : 10),
+        child : Row(
+          children : [
+            ElevatedButton(child : Text("Cancel"),
+              onPressed : () {
+                FocusScope.of(context).requestFocus(FocusNode());
+                model.setStackIndex(0);
+              }
+            ),
+            Spacer(),
+            ElevatedButton(child : Text("Save"),
+              onPressed : () {
+                _save(context, model);
+              }
+            )
+          ]
+        )
+      ),
+      body : Form(
+        key : _formKey,
+        child : ListView(
+          children : [
+            ListTile(
+              leading : Icon(Icons.description),
+              title : TextFormField(
+                keyboardType : TextInputType.multiline,
+                maxLines : 4,
+                decoration : InputDecoration(hintText : "Description"),
+                controller : _descriptionEditingController,
+                onChanged: (String? inValue){
+                  model.entityBeingEdited.description = _descriptionEditingController.text;
+                },
+                validator : (String? inValue) {
+                  if (inValue!.isEmpty) { return "Please enter a description"; }
+                  return null;
+                }
               )
             ),
-            body : Form(
-              key : _formKey,
-              child : ListView(
-                children : [
-                  ListTile(
-                    leading : Icon(Icons.description),
-                    title : TextFormField(
-                      keyboardType : TextInputType.multiline,
-                      maxLines : 4,
-                      decoration : InputDecoration(hintText : "Description"),
-                      controller : _descriptionEditingController,
-                      onChanged: (String? inValue){
-                        model.entityBeingEdited.description = _descriptionEditingController.text;
-                      },
-                      validator : (String? inValue) {
-                        if (inValue!.isEmpty) { return "Please enter a description"; }
-                        return null;
-                      }
-                    )
-                  ),
-                  ListTile(
-                    leading : Icon(Icons.today),
-                    title : Text("Due Date"),
-                    subtitle : Text(model.chosenDate?? ""),
-                    trailing : IconButton(
-                      icon : Icon(Icons.edit), color : Colors.blue,
-                      onPressed : () async {
-                        String chosenDate = await utils.selectDate(
-                          context, model, model.entityBeingEdited.dueDate
-                        );
-                        model.entityBeingEdited.dueDate = chosenDate;
-                                            }
-                    )
-                  )
-                ]
+            ListTile(
+              leading: Icon(Icons.today),
+              title: Text("Due Date"),
+              subtitle: Selector<TasksModel, String?>(
+                  selector: (context, model) => model.chosenDate,
+                  builder: (context, chosenDate, child) {
+                    return Text(chosenDate ?? "");
+                  }
+              ),
+              trailing: IconButton(
+                  icon: Icon(Icons.edit), color: Colors.blue,
+                  onPressed: () async {
+                    String? chosenDate = await utils.selectDate(
+                        context, model, model.entityBeingEdited.dueDate
+                    );
+                    if (chosenDate != null) {
+                      model.entityBeingEdited.dueDate = chosenDate;
+                    }
+                  }
               )
             )
-          );
-        }
-      );
+          ]
+        )
+      )
+    );
   }
 
   /// Save this contact to the database.

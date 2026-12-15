@@ -16,96 +16,105 @@ class AppointmentsEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     print("## AppointmentsEntry.build()");
-    return Consumer<AppointmentsModel>(
 
-      builder: (context, model, child) {
-        if (model.entityBeingEdited != null) {
-          _titleEditingController.text = model.entityBeingEdited.title;
-          _descriptionEditingController.text = model.entityBeingEdited.description;
-        }
+    AppointmentsModel model = context.read<AppointmentsModel>();
+    if (model.entityBeingEdited != null) {
+      _titleEditingController.text = model.entityBeingEdited.title;
+      _descriptionEditingController.text = model.entityBeingEdited.description;
+    }
 
-        return Scaffold(
-          bottomNavigationBar: Padding(
-            padding: EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-            child: Row(
-              children: [
-                ElevatedButton(
-                  child: Text("Cancel"),
-                  onPressed: () {
-                    FocusScope.of(context).requestFocus(FocusNode());
-                    model.setStackIndex(0);
-                  },
-                ),
-                Spacer(),
-                ElevatedButton(
-                  child: Text("Save"),
-                  onPressed: () { _save(context, model); },
-                ),
-              ],
+    return Scaffold(
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+        child: Row(
+          children: [
+            ElevatedButton(
+              child: Text("Cancel"),
+              onPressed: () {
+                FocusScope.of(context).requestFocus(FocusNode());
+                model.setStackIndex(0);
+              },
             ),
-          ),
-          body: Form(
-            key: _formKey,
-            child: ListView(
-              children: [
-                ListTile(
-                  leading: Icon(Icons.subject),
-                  title: TextFormField(
-                    decoration: InputDecoration(hintText: "Title"),
-                    controller: _titleEditingController,
-                    onChanged: (String? inValue){
-                      model.entityBeingEdited.title = _titleEditingController.text;
-                    },
-                    validator: (String? inValue) {
-                      if (inValue!.isEmpty) {
-                        return "Please enter a title";
-                      }
-                      return null;
-                    },
-                  ),
-                ),
-                ListTile(
-                  leading: Icon(Icons.description),
-                  title: TextFormField(
-                    keyboardType: TextInputType.multiline,
-                    maxLines: 4,
-                    decoration: InputDecoration(hintText: "Description"),
-                    controller: _descriptionEditingController,
-                    onChanged: (String? inValue){
-                      model.entityBeingEdited.description = inValue;
-                    },
-                  ),
-                ),
-                ListTile(
-                  leading: Icon(Icons.today),
-                  title: Text("Date"),
-                  subtitle: Text(model.chosenDate ?? ""),
-                  trailing: IconButton(
-                    icon: Icon(Icons.edit),
-                    color: Colors.blue,
-                    onPressed: () async {
-                      String chosenDate = await utils.selectDate(
-                        context, model, model.entityBeingEdited.apptDate,
-                      );
-                      model.entityBeingEdited.apptDate = chosenDate;
-                      },
-                  ),
-                ),
-                ListTile(
-                  leading: Icon(Icons.alarm),
-                  title: Text("Time"),
-                  subtitle: Text(model.apptTime),
-                  trailing: IconButton(
-                    icon: Icon(Icons.edit),
-                    color: Colors.blue,
-                    onPressed: () => _selectTime(context, model),
-                  ),
-                ),
-              ],
+            Spacer(),
+            ElevatedButton(
+              child: Text("Save"),
+              onPressed: () { _save(context, model); },
             ),
-          ),
-        );
-      },
+          ],
+        ),
+      ),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          children: [
+            ListTile(
+              leading: Icon(Icons.subject),
+              title: TextFormField(
+                decoration: InputDecoration(hintText: "Title"),
+                controller: _titleEditingController,
+                onChanged: (String? inValue){
+                  model.entityBeingEdited.title = _titleEditingController.text;
+                },
+                validator: (String? inValue) {
+                  if (inValue!.isEmpty) {
+                    return "Please enter a title";
+                  }
+                  return null;
+                },
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.description),
+              title: TextFormField(
+                keyboardType: TextInputType.multiline,
+                maxLines: 4,
+                decoration: InputDecoration(hintText: "Description"),
+                controller: _descriptionEditingController,
+                onChanged: (String? inValue){
+                  model.entityBeingEdited.description = inValue;
+                },
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.today),
+              title: Text("Date"),
+              subtitle: Selector<AppointmentsModel, String?>(
+                selector: (context, model) => model.chosenDate,
+                builder: (context, chosenDate, child) {
+                  return Text(chosenDate ?? "");
+                },
+              ),
+              trailing: IconButton(
+                icon: Icon(Icons.edit),
+                color: Colors.blue,
+                onPressed: () async {
+                  String? chosenDate = await utils.selectDate(
+                    context, model, model.entityBeingEdited.apptDate,
+                  );
+                  if (chosenDate != null) {
+                    model.entityBeingEdited.apptDate = chosenDate;
+                  }
+                },
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.alarm),
+              title: Text("Time"),
+              subtitle: Selector<AppointmentsModel, String>(
+                selector: (context, model) => model.apptTime,
+                builder: (context, apptTime, child) {
+                  return Text(apptTime);
+                },
+              ),
+              trailing: IconButton(
+                icon: Icon(Icons.edit),
+                color: Colors.blue,
+                onPressed: () => _selectTime(context, model),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

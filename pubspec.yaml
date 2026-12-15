@@ -11,12 +11,14 @@ dependencies:
   provider: ^6.1.2
   sqflite: ^2.3.3
   path_provider: ^2.1.3
-  flutter_slidable: ^4.0.0
+  flutter_slidable: ^5.2.0
   intl: ^0.20.2
   image_picker: ^1.0.4
-  flutter_calendar_carousel: ^3.0.2
+  flutter_calendar_carousel: 3.0.2
   cupertino_icons: ^2.0.0
 
+  material_ui: any
+  path: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -122,7 +122,7 @@ class ContactsEntry extends StatelessWidget {
                       icon : Icon(Icons.edit),
                       color : Colors.blue,
                       onPressed : () async {
-                        String chosenDate = await utils.selectDate(
+                        String? chosenDate = await utils.selectDate(
                           context, model, model.entityBeingEdited.birthday
                         );
                         model.entityBeingEdited.birthday = chosenDate;

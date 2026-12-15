@@ -18,12 +18,13 @@ class TasksList extends StatelessWidget {
     return Scaffold(
         floatingActionButton : FloatingActionButton(
           child : Icon(Icons.add, color : Colors.white),
-          onPressed : () async {
-            TasksModel model = Provider.of<TasksModel>(context, listen:false);
+          onPressed : ()  {
+            TasksModel model = context.read<TasksModel>();
             model.entityBeingEdited = Task(
               description: '',
-              completed: ''
+              completed: 'false'
             );
+            model.setChosenDate('');
             model.setStackIndex(1);
           }
         ),
