@@ -14,7 +14,6 @@ class ContactsList extends StatelessWidget {
   const ContactsList({super.key});
 
   @override
-  @override
   Widget build(BuildContext context) {
     print("## ContactsList.build()");
 
