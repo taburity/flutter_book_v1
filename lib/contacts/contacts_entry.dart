@@ -23,118 +23,133 @@ class ContactsEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     print("## ContactsEntry.build()");
 
-    return Consumer<ContactsModel>(
-        builder: (context, model, child) {
-          if (model.entityBeingEdited != null) {
-            _nameEditingController.text = model.entityBeingEdited.name;
-            _phoneEditingController.text = model.entityBeingEdited.phone;
-            _emailEditingController.text = model.entityBeingEdited.email;
-          }
+    ContactsModel model = context.read<ContactsModel>();
 
-          File avatarFile = File(join(utils.docsDir.path, "avatar"));
-          if (avatarFile.existsSync() == false) {
-            if (model.entityBeingEdited != null && model.entityBeingEdited.id != null) {
-              avatarFile = File(join(utils.docsDir.path, model.entityBeingEdited.id.toString()));
+    if (model.entityBeingEdited != null) {
+      _nameEditingController.text = model.entityBeingEdited.name;
+      _phoneEditingController.text = model.entityBeingEdited.phone ?? '';
+      _emailEditingController.text = model.entityBeingEdited.email ?? '';
+    }
+
+    return Scaffold(
+      bottomNavigationBar : Padding(
+      padding : EdgeInsets.symmetric(vertical : 0, horizontal : 10),
+      child : Row(
+        children : [
+          ElevatedButton(
+            child : Text("Cancel"),
+            onPressed : () {
+              File avatarFile = File(join(utils.docsDir.path, "avatar"));
+              if (avatarFile.existsSync()) {
+                avatarFile.deleteSync();
+              }
+              FocusScope.of(context).unfocus();
+              model.setStackIndex(0);
             }
-          }
-
-          return Scaffold(
-            bottomNavigationBar : Padding(
-            padding : EdgeInsets.symmetric(vertical : 0, horizontal : 10),
-            child : Row(
-              children : [
-                ElevatedButton(
-                  child : Text("Cancel"),
-                  onPressed : () {
-                    File avatarFile = File(join(utils.docsDir.path, "avatar"));
-                    if (avatarFile.existsSync()) {
-                      avatarFile.deleteSync();
-                    }
-                    FocusScope.of(context).requestFocus(FocusNode());
-                    model.setStackIndex(0);
-                  }
-                ),
-                Spacer(),
-                ElevatedButton(
-                  child : Text("Save"),
-                  onPressed : () { _save(context, model); }
-                )
-              ]
-            )),
-            body : Form(
-              key : _formKey,
-              child : ListView(
-                children : [
-                  ListTile(
-                    title : avatarFile.existsSync() ? Image.file(avatarFile) :
-                      Text("No avatar image for this contact"),
-                    trailing : IconButton(
-                      icon : Icon(Icons.edit),
-                      color : Colors.blue,
-                      onPressed : () => _selectAvatar(context, model)
-                    )
-                  ),
-                  // Name.
-                  ListTile(
-                    leading : Icon(Icons.person),
-                    title : TextFormField(
-                      decoration : InputDecoration(hintText : "Name"),
-                      controller : _nameEditingController,
-                      onChanged: (String? inValue){
-                        model.entityBeingEdited.name = inValue;
-                      },
-                      validator : (String? inValue) {
-                        if (inValue!.isEmpty) { return "Please enter a name"; }
-                        return null;
+          ),
+          Spacer(),
+          ElevatedButton(
+            child : Text("Save"),
+            onPressed : () { _save(context, model); }
+          )
+        ]
+      )),
+      body : Form(
+        key : _formKey,
+        child : ListView(
+          children : [
+            ListTile(
+                title: Consumer<ContactsModel>(
+                    builder: (context, model, child) {
+                      File avatarFile = File(join(utils.docsDir.path, "avatar"));
+                      if (!avatarFile.existsSync()) {
+                        if (model.entityBeingEdited != null &&
+                            model.entityBeingEdited.id != null) {
+                          avatarFile = File(
+                              join(
+                                  utils.docsDir.path,
+                                  model.entityBeingEdited.id.toString()
+                              )
+                          );
+                        }
                       }
-                    )
-                  ),
-                  // Phone.
-                  ListTile(
-                    leading : Icon(Icons.phone),
-                    title : TextFormField(
-                      keyboardType : TextInputType.phone,
-                      decoration : InputDecoration(hintText : "Phone"),
-                      controller : _phoneEditingController,
-                      onChanged: (String? inValue){
-                        model.entityBeingEdited.phone = inValue;
-                      },
-                    )
-                  ),
-                  // Email.
-                  ListTile(
-                    leading : Icon(Icons.email),
-                    title : TextFormField(
-                      keyboardType : TextInputType.emailAddress,
-                      decoration : InputDecoration(hintText : "Email"),
-                      controller : _emailEditingController,
-                      onChanged: (String? inValue){
-                        model.entityBeingEdited.email = inValue;
-                      },
-                    )
-                  ),
-                  // Birthday.
-                  ListTile(
-                    leading : Icon(Icons.today),
-                    title : Text("Birthday"),
-                    subtitle : Text(model.chosenDate ?? ''),
-                    trailing : IconButton(
-                      icon : Icon(Icons.edit),
-                      color : Colors.blue,
-                      onPressed : () async {
-                        String? chosenDate = await utils.selectDate(
-                          context, model, model.entityBeingEdited.birthday
-                        );
-                        model.entityBeingEdited.birthday = chosenDate;
-                                            }
-                    )
-                  )
-                ]
+                      return avatarFile.existsSync()
+                          ? Image.file(avatarFile)
+                          : Text("No avatar image for this contact");
+                    }
+                ),
+              trailing : IconButton(
+                icon : Icon(Icons.edit),
+                color : Colors.blue,
+                onPressed : () => _selectAvatar(context, model)
+              )
+            ),
+            // Name.
+            ListTile(
+              leading : Icon(Icons.person),
+              title : TextFormField(
+                decoration : InputDecoration(hintText : "Name"),
+                controller : _nameEditingController,
+                onChanged: (String? inValue){
+                  model.entityBeingEdited.name = inValue;
+                },
+                validator : (String? inValue) {
+                  if (inValue!.isEmpty) { return "Please enter a name"; }
+                  return null;
+                }
+              )
+            ),
+            // Phone.
+            ListTile(
+              leading : Icon(Icons.phone),
+              title : TextFormField(
+                keyboardType : TextInputType.phone,
+                decoration : InputDecoration(hintText : "Phone"),
+                controller : _phoneEditingController,
+                onChanged: (String? inValue){
+                  model.entityBeingEdited.phone = inValue;
+                },
+              )
+            ),
+            // Email.
+            ListTile(
+              leading : Icon(Icons.email),
+              title : TextFormField(
+                keyboardType : TextInputType.emailAddress,
+                decoration : InputDecoration(hintText : "Email"),
+                controller : _emailEditingController,
+                onChanged: (String? inValue){
+                  model.entityBeingEdited.email = inValue;
+                },
+              )
+            ),
+            // Birthday.
+            ListTile(
+              leading : Icon(Icons.today),
+              title : Text("Birthday"),
+              subtitle: Selector<ContactsModel, String?>(
+                  selector: (context, model) => model.chosenDate,
+                  builder: (context, chosenDate, child) {
+                    return Text(chosenDate ?? '');
+                  }
+              ),
+              trailing : IconButton(
+                icon : Icon(Icons.edit),
+                color : Colors.blue,
+                onPressed : () async {
+                  String? chosenDate = await utils.selectDate(
+                    context, model, model.entityBeingEdited.birthday
+                  );
+                  if (chosenDate != null) {
+                    model.entityBeingEdited.birthday = chosenDate;
+                  }
+                }
               )
             )
-          );
-        }
-      );
+          ]
+        )
+      )
+    );
   }
 
   /// Function for handling taps on the edit icon for avatar.

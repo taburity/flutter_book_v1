@@ -14,81 +14,91 @@ class ContactsList extends StatelessWidget {
   const ContactsList({super.key});
 
   @override
+  @override
   Widget build(BuildContext context) {
     print("## ContactsList.build()");
 
-    return Consumer<ContactsModel>(
-        builder: (context, model, child) {
-          return Scaffold(
-              floatingActionButton : FloatingActionButton(
-                child : Icon(Icons.add, color : Colors.white),
-                onPressed : () async {
-                  File avatarFile = File(join(utils.docsDir.path, "avatar"));
-                  if (avatarFile.existsSync()) {
-                    avatarFile.deleteSync();
-                  }
-                  model.entityBeingEdited = Contact(
-                      name: '',
-                      phone: '',
-                      email: '');
-                  model.setChosenDate(null);
-                  model.setStackIndex(1);
-                }
-              ),
-              body : ListView.builder(
-                itemCount : model.entityList.length,
-              itemBuilder : (BuildContext inBuildContext, int inIndex) {
-                  Contact contact = model.entityList[inIndex];
-                  File avatarFile = File(join(utils.docsDir.path, contact.id.toString()));
-                  bool avatarFileExists = avatarFile.existsSync();
-                  print("## ContactsList.build(): avatarFile: $avatarFile -- avatarFileExists=$avatarFileExists");
-                  return Column(
-                    children : [
-                      Slidable(
-                        key: ValueKey(contact.id),
-                        endActionPane: ActionPane(
-                          motion: ScrollMotion(),
-                          extentRatio: 0.25,
-                          children: [
-                            SlidableAction(
-                              onPressed: (context) => _deleteContact(inBuildContext, contact, model),
-                              backgroundColor: Colors.red,
-                              foregroundColor: Colors.white,
-                              icon: Icons.delete,
-                              label: 'Delete',
-                            ),
-                          ],
-                        ),
-                        child : Container(
-                        margin: EdgeInsets.only(bottom: 8),
-                        color: Colors.grey.shade300,
-                        child: ListTile(
-                          leading : CircleAvatar(
-                            backgroundColor : Colors.indigoAccent,
-                            foregroundColor : Colors.white,
-                            backgroundImage : avatarFileExists ? FileImage(avatarFile) : null,
-                            child : avatarFileExists
-                                ? null
-                                : (contact.name.isNotEmpty)
-                                  ? Text(contact.name.substring(0, 1).toUpperCase())
-                                  : null
-                          ),
-                          title : Text(contact.name),
-                          subtitle : contact.phone == null ? null : Text("${contact.phone}"),
-                          onTap : () async {
-                            _editContact(context, contact, model);
-                          }
-                        )
-                      ),
-                    )
-                  ]
-                );
+    return Scaffold(
+        floatingActionButton: FloatingActionButton(
+            child: Icon(Icons.add, color: Colors.white),
+            onPressed: () {
+              ContactsModel model = context.read<ContactsModel>();
+              File avatarFile = File(join(utils.docsDir.path, "avatar"));
+              if (avatarFile.existsSync()) {
+                avatarFile.deleteSync();
               }
-            )
-          );
-        }
-      );
-    }
+              model.entityBeingEdited = Contact(
+                  name: '',
+                  phone: '',
+                  email: ''
+              );
+              model.setChosenDate(null);
+              model.setStackIndex(1);
+            }
+        ),
+        body: Consumer<ContactsModel>(
+            builder: (context, model, child) {
+              return ListView.builder(
+                  itemCount: model.entityList.length,
+                  itemBuilder: (BuildContext inBuildContext, int inIndex) {
+                    Contact contact = model.entityList[inIndex];
+                    File avatarFile = File(
+                        join(utils.docsDir.path, contact.id.toString())
+                    );
+                    bool avatarFileExists = avatarFile.existsSync();
+
+                    return Column(
+                        children: [
+                          Slidable(
+                            key: ValueKey(contact.id),
+                            endActionPane: ActionPane(
+                              motion: ScrollMotion(),
+                              extentRatio: 0.25,
+                              children: [
+                                SlidableAction(
+                                  onPressed: (context) =>
+                                      _deleteContact(inBuildContext, contact, model),
+                                  backgroundColor: Colors.red,
+                                  foregroundColor: Colors.white,
+                                  icon: Icons.delete,
+                                  label: 'Delete',
+                                ),
+                              ],
+                            ),
+                            child: Container(
+                                margin: EdgeInsets.only(bottom: 8),
+                                color: Colors.grey.shade300,
+                                child: ListTile(
+                                    leading: CircleAvatar(
+                                        backgroundColor: Colors.indigoAccent,
+                                        foregroundColor: Colors.white,
+                                        backgroundImage: avatarFileExists
+                                            ? FileImage(avatarFile)
+                                            : null,
+                                        child: avatarFileExists
+                                            ? null
+                                            : contact.name.isNotEmpty
+                                            ? Text(
+                                            contact.name.substring(0, 1).toUpperCase()
+                                        )
+                                            : null
+                                    ),
+                                    title: Text(contact.name),
+                                    subtitle: contact.phone == null
+                                        ? null
+                                        : Text("${contact.phone}"),
+                                    onTap: () => _editContact(context, contact, model)
+                                )
+                            ),
+                          )
+                        ]
+                    );
+                  }
+              );
+            }
+        )
+    );
+  }
 
 Future _editContact(BuildContext inContext, Contact inContact, ContactsModel inModel) async {
   File avatarFile = File(join(utils.docsDir.path, "avatar"));
